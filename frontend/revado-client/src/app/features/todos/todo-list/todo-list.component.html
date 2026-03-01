@@ -1,0 +1,54 @@
+<div class="todo-page">
+  <div class="todo-header">
+    <div>
+      <h1>My Todos</h1>
+      <p class="todo-count">{{ todos().length }} item{{ todos().length === 1 ? '' : 's' }}</p>
+    </div>
+    <button class="btn-primary" (click)="showForm.set(true)">+ New Todo</button>
+  </div>
+
+  <div class="filter-bar">
+    <button
+      class="filter-btn"
+      [class.active]="activeFilter() === 'all'"
+      (click)="setFilter('all')"
+    >All</button>
+    <button
+      class="filter-btn"
+      [class.active]="activeFilter() === 'active'"
+      (click)="setFilter('active')"
+    >Active</button>
+    <button
+      class="filter-btn"
+      [class.active]="activeFilter() === 'completed'"
+      (click)="setFilter('completed')"
+    >Completed</button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">Loading todos...</div>
+  } @else if (todos().length === 0) {
+    <div class="empty-state">
+      <p>No todos yet. Create one to get started!</p>
+    </div>
+  } @else {
+    <div class="todo-list">
+      @for (todo of todos(); track todo.id) {
+        <app-todo-item
+          [todo]="todo"
+          (toggleComplete)="onToggleComplete($event)"
+          (deleteTodo)="onDeleteTodo($event)"
+          (updateTodo)="onUpdateTodo($event)"
+          (todosChanged)="loadTodos()"
+        />
+      }
+    </div>
+  }
+</div>
+
+@if (showForm()) {
+  <app-todo-form
+    (save)="onCreateTodo($event)"
+    (cancel)="showForm.set(false)"
+  />
+}

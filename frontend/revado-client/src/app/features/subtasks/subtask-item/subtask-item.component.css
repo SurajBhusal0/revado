@@ -1,0 +1,114 @@
+.subtask-row {
+  padding: 0.375rem 0;
+}
+
+.subtask-row.completed {
+  opacity: 0.65;
+}
+
+.subtask-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox {
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  accent-color: #6366f1;
+  flex-shrink: 0;
+}
+
+.subtask-title {
+  flex: 1;
+  font-size: 0.875rem;
+  color: #374151;
+  cursor: default;
+  word-break: break-word;
+}
+
+.subtask-title.done {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.subtask-actions {
+  display: flex;
+  gap: 0.125rem;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.subtask-display:hover .subtask-actions {
+  opacity: 1;
+}
+
+.btn-sm-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  padding: 0.25rem 0.375rem;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.btn-sm-icon:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.btn-sm-icon.btn-danger:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.subtask-edit {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  box-sizing: border-box;
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+}
+
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-save {
+  background: #6366f1;
+  color: white;
+}
+
+.btn-save:hover {
+  background: #4f46e5;
+}
+
+.btn-cancel {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.btn-cancel:hover {
+  background: #e5e7eb;
+}
